@@ -314,8 +314,78 @@ fill selection is worth $29–47/day; every *ex ante* proxy for it tested here i
 The gap between those two numbers is the price of information, and this chapter measures it as
 the whole of the available edge.
 
-What remains for Part II is therefore not another attempt at the same door. If the competitive
-zero is exact, then whatever earns a positive return must do so by leaving the competitive
-game — by trading against a venue that cannot keep up, by providing immediacy where nobody
-else will, or by being paid to bear a risk rather than to predict a price. Those are the three
-chapters that follow.
+## 9. The Fourth Door: Sizing the Subsidy
+
+The sentence this chapter has been accumulating toward — "positive maker P&L on a competitive
+lit book requires an external subsidy rather than better information" — has appeared in this
+project as an assertion since Contribution 30. It is testable, because the subsidy is a matter
+of published record and the deficit is measured above. Contribution 73 puts the two in the same
+units.
+
+Start with what the spread itself offers. Across 355 Binance USDT spot books, the gross
+half-spread a maker captures per fill spans five orders of magnitude, and **BTC is at the
+bottom of it**:
+
+| book | tick | quoted spread | in ticks | gross maker half-spread |
+|---|---|---|---|---|
+| **BTC/USDT** | $0.01 | **0.0017 bps** | 1.0 | **0.0008 bps** |
+| ETH/USDT | $0.01 | 0.0610 bps | 1.0 | 0.0305 bps |
+| LINK/USDT | $0.001 | 1.1042 bps | 1.0 | 0.5521 bps |
+| SOPH/USDT | — | 122.70 bps | 1.0 | 61.35 bps |
+
+BTC quotes one tick wide, and one tick on BTC is 0.0017 basis points. The entire gross revenue
+available to a BTC spot maker, before any adverse selection, is **eight ten-thousandths of a
+basis point per fill**. This is the small-tick limit of §4 stated in money rather than in ticks,
+and it is the single most important number for interpreting any claim about market making BTC.
+
+Now the published rebates on the same venue. Binance's Spot Maker Program pays a qualified
+participant up to **0.8 bps**, its Altcoin LiquidityBoost tiers 0.5 and 1.0 bps, and the USDT-M
+Futures Liquidity Provider programme 0.5 bps, lifted to 0.6 bps under promotion. Against BTC's
+gross half-spread those rebates are:
+
+| | bps | multiple of BTC's entire gross spread |
+|---|---|---|
+| Altcoin LiquidityBoost, tier 2 | +1.00 | **1,183×** |
+| Spot Maker Program, top tier | +0.80 | 946× |
+| USDT-M Futures LP (promo) | +0.60 | 710× |
+| USDT-M Futures LP | +0.50 | 591× |
+| *retail base maker fee* | *−10.00* | *11,821× against* |
+
+**Maker revenue on BTC is not spread revenue.** It is between 591 and 1,183 times the spread,
+and the spread is a rounding error inside it. A market maker on BTC is paid by the exchange to
+quote, and what the quoting earns on its own terms is indistinguishable from nothing.
+
+The last step closes the argument, because the quantity a rebate has to cover is not the gross
+spread but the realized half-spread of §4 — what the maker keeps after adverse selection. Those
+are negative at every bankable horizon, and the rebate needed to offset them is:
+
+| book | realized @100 ms | @1 s | @10 s | rebate needed | covered by a published tier? |
+|---|---|---|---|---|---|
+| BTC | −0.250 | −0.457 | −0.698 | 0.25–0.70 bps | **yes, at every horizon** |
+| BTC perp | −0.218 | −0.380 | −0.501 | 0.22–0.50 bps | **yes, at every horizon** |
+| LINK perp | −0.186 | −0.614 | −0.773 | 0.19–0.77 bps | yes, at every horizon |
+| LINK | −0.356 | −1.041 | −1.368 | 0.36–1.37 bps | only at 100 ms |
+
+On BTC the top spot tier covers the one-second deficit with **+0.34 bps per fill to spare**.
+That is a real, positive, and entirely unmysterious market-making business, and this thesis's
+own measurements imply it. The qualification is the gate: the programmes require 30-day volume
+above 1,000 BTC on spot or 3,000 BTC on futures — roughly $59M and $177M at the prices
+prevailing when this was measured — which is four to five orders of magnitude beyond the order
+sizes every experiment here uses.
+
+Three things follow, and they sharpen the chapter rather than qualify it. First, **the zero
+measured four ways is a statement about the spread, not about the industry**: it says the
+quoting decision earns nothing, which is exactly why the revenue has to come from somewhere
+else. Second, **the direction of the deficit in horizon settles the "try a longer holding
+period" objection quantitatively** — the realized half-spread is monotonically *more* negative
+as the horizon lengthens on all four books, so patience makes the maker's position worse, not
+better, and the 10 s column is the worst one everywhere. Third, the subsidy is the fourth door
+and it is not a door retail can walk through: it is a volume threshold, not an insight, and the
+rebate is paid *because* the quoting is unprofitable on its own terms. An exchange does not pay
+for a service its providers would supply for free.
+
+What remains for Part II is therefore not another attempt at the same door, and not this one
+either. If the competitive zero holds and the subsidy is inaccessible, then whatever earns a
+positive return must do so by leaving the competitive game — by trading against a venue that
+cannot keep up, by providing immediacy where nobody else will, or by being paid to bear a risk
+rather than to predict a price. Those are the three chapters that follow.

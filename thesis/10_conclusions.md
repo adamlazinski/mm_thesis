@@ -59,6 +59,21 @@ a book where two or three participants are willing to, and being paid to carry a
 basis. Each is bounded by the thing that makes it available — capacity, competition, or a tail
 the sample does not contain — and each is as small as that bound permits.
 
+**What part one is not.** The claim is about the spread, not about the industry, and the
+distinction is now measured rather than asserted. Contribution 73 puts the published maker
+rebate next to the spread it is nominally earned on: BTC/USDT quotes one tick wide, one tick is
+0.0017 bps, and the gross maker half-spread is therefore **0.0008 bps per fill** — against a
+Binance Spot Maker Program rebate of up to **0.8 bps**, which is **946 times** the entire
+spread. The realized half-spread this thesis measures, −0.457 bps at one second on BTC, is
+covered by that tier with +0.34 bps to spare. Profitable market makers on BTC exist, their
+economics are not mysterious, and nothing here contradicts them: **they are paid by the
+exchange to quote, and this thesis measures what the quoting earns on its own terms.** The
+qualification threshold — 30-day volume above 1,000 BTC on spot — is four to five orders of
+magnitude beyond any order size used here, which is what makes the subsidy a structural
+position rather than a technique. That an exchange pays for liquidity provision at all is
+evidence for the zero, not against it: a service that paid for itself would not need the
+inducement.
+
 Stated as one sentence: **markets pay for risk-bearing and structural position, not for
 prediction a single participant can compute.**
 

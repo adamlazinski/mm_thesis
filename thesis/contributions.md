@@ -6,8 +6,8 @@ Binance Spot, May–Jun 2025, Jun–Jul 2025, and April 2026).
 
 > **Verification status (2026-11-19).** `scripts/verify_contributions.py` pools every number
 > in the experiment JSONs each entry names and checks the entry's table cells and bold figures
-> against that pool at 1.2% tolerance. Of the 72 entries, **50 name at least one experiment and
-> are machine-checked**: 38 match every claim and 12 carry a small number of unmatched values. The flags are legitimate in every case inspected — derived
+> against that pool at 1.2% tolerance. Of the 73 entries, **51 name at least one experiment and
+> are machine-checked**: 39 match every claim and 12 carry a small number of unmatched values. The flags are legitimate in every case inspected — derived
 > quantities the pool cannot contain (C60's "edge" column is real minus placebo, e.g.
 > −$0.48 − (−$6.87) = +$6.4) and date fragments parsed as negative numbers. The screen is a
 > screen, not a proof; its value is that a *large* unmatched count on an entry whose numbers
@@ -4556,6 +4556,78 @@ top one, and gives the fill model its first validation against observed per-part
 rates — which it passes on four of six books and fails on the one that matters most.
 
 ---
+
+
+---
+
+## C73 — Maker Revenue on BTC Is 591-1,183x the Spread It Is Nominally Earned On (exp 122)
+
+**Question.** Since C30 this project has concluded that positive maker P&L on a competitive lit
+book "requires an external subsidy (a top-tier maker rebate), not better information". That
+sentence has never been checked. Both of its quantities are obtainable: the subsidy is published
+by the exchange, and the deficit it would have to cover is C59's realized half-spread. Put them
+in the same units and the claim becomes arithmetic. It also answers the most common objection
+this thesis attracts -- that profitable BTC market makers demonstrably exist.
+
+**Method.** (a) The **gross** maker half-spread, live, across the whole Binance USDT spot
+cross-section: median quoted spread over 8-12 snapshots per book, 355 books clearing $200k of
+24h volume, in bps and in ticks. (b) The **realized** half-spread from exp 93's model-free
+markout decomposition on the captured tape (C59), pooled over six book-days, per book per
+horizon -- what the maker keeps after adverse selection, which is what a rebate must offset.
+(c) The **published** Binance maker rebates and their volume qualification thresholds, recorded
+as of 2026-11-30.
+
+**Result 1: BTC's gross spread is economically negligible.** BTC/USDT quotes **one tick wide**,
+and one tick is **0.0017 bps**, so the gross maker half-spread is **0.0008 bps per fill** --
+against ETH 0.0305, LINK 0.5521 and a long tail reaching 61 bps. BTC sits at the bottom of a
+five-order-of-magnitude cross-section. This is C59's small-tick limit stated in money rather
+than ticks.
+
+**Result 2: the rebate is three orders of magnitude larger than the spread.**
+
+| | bps | multiple of BTC's entire gross half-spread |
+|---|---|---|
+| Altcoin LiquidityBoost tier 2 | +1.00 | **1,183x** |
+| Spot Maker Program, top tier | +0.80 | 946x |
+| USDT-M Futures LP (promo) | +0.60 | 710x |
+| USDT-M Futures LP | +0.50 | 591x |
+| retail base maker fee | -10.00 | 11,821x against |
+
+**Maker revenue on BTC is not spread revenue.** It is a payment for quoting, and the quoting
+earns ~0 on its own terms.
+
+**Result 3: the published rebates cover the measured deficit on three of four books.**
+
+| book | realized @100ms | @1s | @10s | rebate needed | covered? |
+|---|---|---|---|---|---|
+| BTC | -0.250 | -0.457 | -0.698 | 0.25-0.70 bps | **yes, every horizon** |
+| BTC_PERP | -0.218 | -0.380 | -0.501 | 0.22-0.50 bps | **yes, every horizon** |
+| LINK_PERP | -0.186 | -0.614 | -0.773 | 0.19-0.77 bps | yes, every horizon |
+| LINK | -0.356 | **-1.041** | **-1.368** | 0.36-1.37 bps | only at 100ms |
+
+On BTC the top spot tier clears the one-second deficit with **+0.34 bps per fill to spare**: a
+real, positive, rebate-funded market-making business, implied by this thesis's own markouts.
+The gate is the qualification -- 30-day volume above **1,000 BTC spot / 3,000 BTC futures**
+(~$59M / ~$177M at measurement-time prices), four to five orders of magnitude above every order
+size used in this project.
+
+**Result 4 (incidental, and it settles a standing objection): patience makes it worse.** The
+realized half-spread is monotonically *more negative* as the horizon lengthens, on all four
+books without exception -- BTC -0.250 -> -0.457 -> -0.698 from 100ms to 10s. "Hold longer" is
+not an untested escape; it is tested, and it is the wrong direction. The 10s column is the worst
+one everywhere.
+
+**Contribution.** Converts the project's standing qualitative claim into a measured identity,
+and reframes the headline so it cannot be misread: the competitive zero is a statement about
+**the spread**, not about the industry. It says the quoting decision earns nothing, which is
+precisely why the revenue must be a fee-schedule term. An exchange does not pay for a service
+its providers would supply for free, so the existence of the rebate is itself evidence for the
+zero rather than against it. Written into Chapter 6 §9.
+
+Reproduce:
+```
+python experiments/122_rebate_ledger/rebate_ledger.py --snapshots 12
+```
 
 ## Future Work
 

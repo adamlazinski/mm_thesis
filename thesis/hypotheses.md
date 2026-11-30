@@ -7,7 +7,7 @@ This is the thesis's organizing skeleton — update the status markers as result
 `⊘` **retracted or superseded by a later contribution**
 
 Cross-references point to numbered entries in [contributions.md](contributions.md)
-(C1–C72) and to experiment folders. The `→` marker on each section head gives the chapter that
+(C1–C73) and to experiment folders. The `→` marker on each section head gives the chapter that
 now carries it.
 
 **Reading the `⊘` entries.** Four entries below — plus the meta-hypothesis itself — were
@@ -358,6 +358,17 @@ rather than below it, which is the register's single most important pattern.
   exists only in the July–August 2026 capture. The two do not overlap, so this is not merely unmeasured
   but **unmeasurable with the data in hand** — it needs a cross-venue capture running through an event
   like 2025-10-10. *(C67, C71)*
+
+- `✓` **Market making on BTC can be profitable — for someone.** Confirmed, and it is a fee-schedule
+  result rather than a counterexample. BTC/USDT quotes **one tick wide** and one tick is 0.0017 bps,
+  so the gross maker half-spread is **0.0008 bps per fill**; the published Binance maker rebates are
+  0.5–1.0 bps, i.e. **591–1,183× the entire spread**. The realized half-spread measured here
+  (−0.457 bps at 1s on BTC) is covered by the top spot tier with **+0.34 bps to spare**. The gate is
+  volume — 1,000 BTC / 30 days on spot, ~$59M — not insight. *(C73, exp 122)*
+- `✗` **A longer holding period escapes the adverse selection.** No, and this is the direction people
+  expect to help. The realized half-spread is monotonically **more negative** as the horizon
+  lengthens, on all four captured books without exception (BTC −0.250 → −0.457 → −0.698 bps from
+  100ms to 10s). The 10s column is the worst one everywhere. *(C73)*
 
 ## L. Other asset classes and remaining gaps
 
