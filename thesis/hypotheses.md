@@ -7,7 +7,7 @@ This is the thesis's organizing skeleton — update the status markers as result
 `⊘` **retracted or superseded by a later contribution**
 
 Cross-references point to numbered entries in [contributions.md](contributions.md)
-(C1–C74) and to experiment folders. The `→` marker on each section head gives the chapter that
+(C1–C75) and to experiment folders. The `→` marker on each section head gives the chapter that
 now carries it.
 
 **Reading the `⊘` entries.** Four entries below — plus the meta-hypothesis itself — were
@@ -378,10 +378,19 @@ rather than below it, which is the register's single most important pattern.
 - `✗` **Implied volatility exhibits exploitable autocorrelation.** No — the large negative lag-1
   autocorrelation (−0.26 to −0.37) in a pooled ATM-IV series is a **composition artifact** of mixing
   strikes and expiries; per-instrument it is +0.012/+0.036, i.e. zero. *(exp 113)*
-- `⧖` **A genuinely wide-spread *centralised* book behaves like the Hyperliquid tail.** The one outstanding
-  empirical gap. Ch2 §8's dealer-window prediction is confirmed affirmatively on Hyperliquid's tail (C66),
-  but Hyperliquid is a decentralised venue with a different participant mix and fee structure. The tick
-  screen should precede the data purchase.
+- `◐` **A genuinely wide-spread *centralised* book behaves like the Hyperliquid tail.** Half
+  answered: the **book exists**, which earlier entries here denied. Screening the live Binance USDT
+  spot cross-section on spread in *ticks* as well as bps, **7 of 359 books quote 7.0–39.0 true
+  ticks wide on fine (0.8–2.3 bps) grids** — GNO, GTC, GLMR, SPK, FF, EDEN, DYDX — six of them
+  margin-enabled and all retail-accessible, against BTC and LINK at exactly 1.0 ticks. GLMR's
+  width is confirmed on seven consecutive days from independent trade data (7.0–11.5 ticks, median
+  8.0). Whether such a book *behaves* like the Hyperliquid tail is still untested, because the
+  venue publishes trades for free but not quotes and the trades-only reconstruction **fails at
+  these books' density** (exact on BTC at 1.43M trades/day, broken on LINK at 80k; candidates run
+  3,279–51,557). A collection problem with a named target, needing neither an event nor a
+  purchase. Incidental and general: **53% of the 359 books screened are one-tick books**, so
+  Chapter 8's HMSTR trap is a property of crypto order books rather than of that sample.
+  *(C75, exp 123)*
 - `✗` **Ladder / multi-level quoting changes the verdict.** Tested 2026-11-25 and it does not — the
   prior was right. Over 30 book-days, **every one of ten ladder configurations' paired differences
   from the single-order control spans zero** (cluster bootstrap on coin; widest +$2.05

@@ -6,7 +6,7 @@ Binance Spot, May–Jun 2025, Jun–Jul 2025, and April 2026).
 
 > **Verification status (2026-11-19).** `scripts/verify_contributions.py` pools every number
 > in the experiment JSONs each entry names and checks the entry's table cells and bold figures
-> against that pool at 1.2% tolerance. Of the 74 entries, **51 name at least one experiment and
+> against that pool at 1.2% tolerance. Of the 75 entries, **51 name at least one experiment and
 > are machine-checked**: 39 match every claim and 12 carry a small number of unmatched values. The flags are legitimate in every case inspected — derived
 > quantities the pool cannot contain (C60's "edge" column is real minus placebo, e.g.
 > −$0.48 − (−$6.87) = +$6.4) and date fragments parsed as negative numbers. The screen is a
@@ -4822,4 +4822,98 @@ python experiments/121_carry_cascade/fetch.py
 python experiments/121_carry_cascade/validate_basis.py    # the rejected proxy
 python experiments/121_carry_cascade/carry_cascade.py
 python experiments/121_carry_cascade/intraday_bound.py    # the vacuous bound
+```
+
+---
+
+## C75 — The Wide Centralised Book Exists: 7 of 359 Binance Spot Books Quote 7-39 True Ticks Wide, and 53% Are One-Tick Books (exp 123)
+
+**Question.** Chapter 2 §8 ended on a prediction it could not test — that signal-conditioned
+inside-spread placement should work on a book whose spread is genuinely several *true* ticks wide
+— and concluded the test "awaits an asset the dataset does not contain". Chapter 10's limitations
+list said the same. Neither claim had been checked against the live market, and the review
+close-out supplies the reason it needed checking: half of Chapter 8's "wide" Hyperliquid books
+were **one-tick** books, so any screen for a centralised counterpart must rank on spread in
+**ticks** and not in basis points.
+
+**Method.** (a) Live screen of the whole Binance USDT spot cross-section: 18 book-ticker
+snapshots over ~4 minutes, 359 books clearing $200k of 24h volume, tick from each symbol's
+`PRICE_FILTER`, spread recorded in both bps and ticks. Restricted listings are detected by the
+**number** of permission groups (tokenised equities carry ~207 against ~223 for crypto on the
+same venue) because they fail "retail-accessible" whatever their microstructure. (b) Independent
+confirmation from free daily `aggTrades`: within 60s buckets the lowest taker-buy price bounds
+the ask and the highest taker-sell bounds the bid, giving a trade-implied spread from a different
+vendor path. (c) A full trades-only quote proxy, validated against real quotes.
+
+**Result 1: the HMSTR trap is general, not a Hyperliquid artifact.** **192 of 359 books (53%)
+quote under 1.5 ticks.** Chapter 8's finding — that ranking tail books on spread in bps conflates
+a coarse grid with wide quoting — is a property of crypto order books at large.
+
+**Result 2: the instrument exists, and is retail-accessible.** Eleven books are wide in *both*
+bps and ticks; four are tokenised equities and excluded; **seven are genuine candidates**:
+
+| book | tick | spread | in ticks | min ticks | $vol/day | trades/day | margin |
+|---|---|---|---|---|---|---|---|
+| GNO | 1.164 bps | 45.41 bps | **39.0** | 37.0 | $0.26M | 6,931 | no |
+| GTC | 0.836 | 11.69 | 14.0 | 12.0 | $1.25M | 17,903 | yes |
+| GLMR | 1.709 | 20.47 | 12.0 | 9.0 | $0.38M | 8,276 | yes |
+| SPK | 0.826 | 9.09 | 11.0 | 7.0 | $0.58M | 15,347 | yes |
+| FF | 1.097 | 10.96 | 10.0 | 6.0 | $1.78M | 51,557 | yes |
+| EDEN | 2.339 | 18.70 | 8.0 | 7.0 | $0.22M | 3,279 | yes |
+| DYDX | 1.415 | 9.90 | 7.0 | 5.0 | $0.27M | 4,964 | yes |
+| *BTC (ref)* | *0.002* | *0.0017* | *1.0* | *1.0* | *$1,432M* | *5,685,402* | *yes* |
+| *LINK (ref)* | *1.100* | *1.1002* | *1.0* | *1.0* | *$12.1M* | *176,627* | *yes* |
+
+Each has a **fine** tick — 0.8 to 2.3 bps, comparable to LINK's 1.10 — so the width is quoting
+behaviour and not grid coarseness. This is C33's two axes separating cleanly for the first time
+on a centralised venue.
+
+**Result 3: the width is persistent, and confirmed independently.** GLMR's trade-implied spread
+over seven consecutive days: **11.5, 7.0, 11.0, 7.0, 8.0, 9.0, 7.0 ticks** (10.9–17.4 bps),
+median 8.0. LINK over the same seven days reads **exactly 1.0 ticks every day**, which is the
+control working. GNO reads 11.0 ticks on its one available day against 39.0 live — its width is
+real but unstable, and its $0.26M daily volume is the reason.
+
+**Result 4: the free route is validated and rejected, with a criterion.** Binance publishes
+trades for every spot book but no quotes (spot `bookTicker` and `bookDepth` both 404), so the
+whole test turns on whether quotes can be rebuilt from signed trades. Carrying the last price on
+each side gives a touch; measured against real quotes on the purchased tape:
+
+| | real | proxy (carry-forward) | proxy (two-sided) |
+|---|---|---|---|
+| BTC effective half | +0.184 bps | +0.173 | — |
+| BTC realized @5s | −1.010 | **−1.003** | −1.021 |
+| BTC realized @30s | −1.151 | **−1.160** | −1.155 |
+| BTC zero-crossing | <0.1s | **<0.1s** | <0.1s |
+| LINK realized @5s | +0.839 | +3.266 | −0.961 |
+| LINK zero-crossing | >60s | >60s | **1–5s** |
+
+On BTC the proxy reproduces the realized half-spread to **0.01 bps** and the crossing exactly. On
+LINK the carry-forward version **flatters the maker by up to +2.4 bps** (a stale mid understates
+adverse drift), and a two-sided fix overcorrects and invents a crossing at 1–5s where the truth
+is beyond 60s. The discriminator is **trade density**: BTC 1.43M trades/day works, LINK 80k does
+not, and every candidate above runs **3,279–51,557**. The free route is therefore unusable on
+exactly the books it would be needed for, and the gap is a genuine data-collection problem.
+
+**Two self-corrections, recorded because both were nearly reported as findings.** (a) A first
+screen sampled for **sixty seconds** and returned eight candidates including CELO, called "the
+keystone" because it also sits in Chapter 8's Hyperliquid basket. Re-sampled over four minutes
+CELO reads **4.0 ticks** and fails the bar: a short window catches wide moments, not the
+prevailing spread, and `spread_persistence.py` exists so that no candidate rests on one window.
+(b) Restricted listings were first detected by the presence of permission group `TRD_GRP_017`,
+inferred from a truncated print. **BTC carries that group too**, so the test flagged everything
+and mislabelled all seven candidates as restricted. The count of groups is the discriminator, not
+the presence of one.
+
+**Contribution.** Converts Chapter 2 §8's open prediction from "awaits an asset that does not
+exist" to "awaits a tape, on these seven named books", establishes that the one-tick trap is a
+general property of crypto order books rather than a feature of Chapter 8's sample, and settles
+by measurement whether the free data path can substitute for quotes — it cannot, at the density
+that matters, and the criterion is stated. Written into Chapter 2 §8 and Chapter 10 §7.
+
+Reproduce:
+```
+python experiments/123_centralised_wide/tick_screen.py --snapshots 18
+python experiments/123_centralised_wide/validate_proxy.py
+python experiments/123_centralised_wide/spread_persistence.py --books GLMRUSDT GNOUSDT LINKUSDT
 ```

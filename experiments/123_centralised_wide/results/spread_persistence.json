@@ -1,0 +1,161 @@
+{
+ "GLMRUSDT": {
+  "days": [
+   {
+    "day": "2026-11-20",
+    "n_trades": 18162,
+    "tick": 1e-06,
+    "tick_bps": 1.5101177891875566,
+    "implied_spread_bps": 17.36635457565724,
+    "implied_spread_ticks": 11.500000000000226,
+    "n_buckets": 174
+   },
+   {
+    "day": "2026-11-21",
+    "n_trades": 5640,
+    "tick": 1e-06,
+    "tick_bps": 1.5578750584203147,
+    "implied_spread_bps": 10.905125408942299,
+    "implied_spread_ticks": 7.000000000000062,
+    "n_buckets": 24
+   },
+   {
+    "day": "2026-11-22",
+    "n_trades": 6786,
+    "tick": 1e-06,
+    "tick_bps": 1.554243083618278,
+    "implied_spread_bps": 17.09667391980198,
+    "implied_spread_ticks": 11.000000000000593,
+    "n_buckets": 17
+   },
+   {
+    "day": "2026-11-23",
+    "n_trades": 7792,
+    "tick": 1e-06,
+    "tick_bps": 1.557389814670612,
+    "implied_spread_bps": 10.901728702694381,
+    "implied_spread_ticks": 7.000000000000062,
+    "n_buckets": 20
+   },
+   {
+    "day": "2026-11-24",
+    "n_trades": 5778,
+    "tick": 1e-06,
+    "tick_bps": 1.5820281601012498,
+    "implied_spread_bps": 12.656225280810306,
+    "implied_spread_ticks": 8.000000000000195,
+    "n_buckets": 9
+   },
+   {
+    "day": "2026-11-25",
+    "n_trades": 7870,
+    "tick": 1e-06,
+    "tick_bps": 1.635590448151783,
+    "implied_spread_bps": 14.72031403336658,
+    "implied_spread_ticks": 9.000000000000327,
+    "n_buckets": 17
+   },
+   {
+    "day": "2026-11-26",
+    "n_trades": 6560,
+    "tick": 1e-06,
+    "tick_bps": 1.633453119895459,
+    "implied_spread_bps": 11.434171839267606,
+    "implied_spread_ticks": 6.999999999999629,
+    "n_buckets": 16
+   }
+  ],
+  "n_days": 7,
+  "median_ticks": 8.000000000000195,
+  "min_ticks": 6.999999999999629,
+  "max_ticks": 11.500000000000226
+ },
+ "GNOUSDT": {
+  "days": [
+   {
+    "day": "2026-11-20",
+    "n_trades": 2152,
+    "tick": 0.01,
+    "tick_bps": 1.0152799634499212,
+    "implied_spread_bps": 11.168079597949077,
+    "implied_spread_ticks": 10.999999999999943,
+    "n_buckets": 6
+   }
+  ],
+  "n_days": 1,
+  "median_ticks": 10.999999999999943,
+  "min_ticks": 10.999999999999943,
+  "max_ticks": 10.999999999999943
+ },
+ "LINKUSDT": {
+  "days": [
+   {
+    "day": "2026-11-20",
+    "n_trades": 110290,
+    "tick": 0.001,
+    "tick_bps": 1.1803588290840417,
+    "implied_spread_bps": 1.1803588290833875,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 419
+   },
+   {
+    "day": "2026-11-21",
+    "n_trades": 98869,
+    "tick": 0.001,
+    "tick_bps": 1.1950286806883366,
+    "implied_spread_bps": 1.1950286806876742,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 515
+   },
+   {
+    "day": "2026-11-22",
+    "n_trades": 45554,
+    "tick": 0.001,
+    "tick_bps": 1.1402508551881414,
+    "implied_spread_bps": 1.1402508551875095,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 123
+   },
+   {
+    "day": "2026-11-23",
+    "n_trades": 95018,
+    "tick": 0.001,
+    "tick_bps": 1.096130658774526,
+    "implied_spread_bps": 1.0961306587739186,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 449
+   },
+   {
+    "day": "2026-11-24",
+    "n_trades": 75699,
+    "tick": 0.001,
+    "tick_bps": 1.1200716845878136,
+    "implied_spread_bps": 1.1200716845871928,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 177
+   },
+   {
+    "day": "2026-11-25",
+    "n_trades": 86851,
+    "tick": 0.001,
+    "tick_bps": 1.1462631820265932,
+    "implied_spread_bps": 1.146263182025958,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 252
+   },
+   {
+    "day": "2026-11-26",
+    "n_trades": 47135,
+    "tick": 0.001,
+    "tick_bps": 1.0844810758052272,
+    "implied_spread_bps": 1.0844810758046262,
+    "implied_spread_ticks": 0.9999999999994458,
+    "n_buckets": 125
+   }
+  ],
+  "n_days": 7,
+  "median_ticks": 0.9999999999994458,
+  "min_ticks": 0.9999999999994458,
+  "max_ticks": 0.9999999999994458
+ }
+}

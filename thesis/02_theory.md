@@ -525,8 +525,19 @@ thesis offers a price at which a quoter can stand alone**, and the dealer model
 correspondingly never regains traction — its one apparent foothold was a phantom of the
 price grid. The dealer-window reading survives as a *prediction*: on a book whose spread is
 genuinely several true ticks wide, signal-conditioned inside-spread placement should work
-for exactly the reasons developed here. That test awaits an asset the dataset does not
-contain.
+for exactly the reasons developed here.
+
+That test awaits data rather than an asset. Earlier drafts said it awaited "an asset the
+dataset does not contain", which conflated the two: Contribution 75 screens the live Binance
+USDT spot cross-section on spread measured in *ticks* as well as in basis points, and such
+books exist. GLMR/USDT holds a spread of **7.0 to 11.5 true ticks on a 1.5 bps grid on every
+one of seven consecutive days**, confirmed from exchange trade data independently of the
+quote screen that found it, against LINK's 1.0 ticks on the same days. It is a centralised,
+margin-enabled, retail-accessible book. What is missing is the tick-level quote history: the
+venue publishes trades for free but not quotes, and Contribution 75 establishes that
+reconstructing quotes from trades alone — accurate to 0.01 bps on BTC — **fails at the trade
+density these books have**. So the prediction is now blocked on collecting a tape, not on
+finding an instrument.
 
 ---
 

@@ -488,16 +488,30 @@ manufactures large negative autocorrelation that vanishes per instrument.
   and would dilute us; and the simulated maker runs at 0.82× the busiest real participant's fill
   rate across the thirty book-days — **but 1.4 to 3.0× on HMSTR**, the largest contributor to the
   premium, which is a queue position no real wallet held.
-- **No genuinely wide centralised book.** After Contribution 54, every centralised instrument
-  tested has a spread of one true tick or nearly so. Chapter 2 §8's dealer-window prediction is
-  confirmed on Hyperliquid's tail, but Hyperliquid is a decentralised venue with a different
-  participant mix and fee structure; whether a wide-tick *centralised* book behaves the same way
-  is untested.
+- **No genuinely wide centralised book — in the data, though not in the market.** After
+  Contribution 54, every centralised instrument *tested here* has a spread of one true tick or
+  nearly so, and Chapter 2 §8's dealer-window prediction is therefore confirmed only on
+  Hyperliquid's tail, a decentralised venue with a different participant mix and fee structure.
+  Earlier drafts of this list inferred from that a stronger claim — that the instrument did not
+  exist. Contribution 75 withdraws it. Screening the live Binance USDT spot cross-section on
+  spread in **ticks** as well as basis points finds such books: GLMR/USDT quotes **7.0 to 11.5
+  true ticks on a 1.5 bps grid on every one of seven consecutive days** — confirmed from exchange
+  trade data independently of the quote screen that found it, against LINK's 1.0 ticks on the same
+  days — and it is centralised, margin-enabled and retail-accessible. Two further qualifications
+  came out of that screen and both tighten this limitation rather than remove it. First, **54% of
+  the 359 books screened are one-tick books**, so Chapter 8's HMSTR trap is a property of
+  crypto order books generally and not of Hyperliquid's tail. Second, the cheap route to the test
+  does not work: Binance publishes trades for free but not quotes, and a quote proxy rebuilt from
+  signed trades — which reproduces BTC's realized half-spread to **0.01 bps** and its
+  zero-crossing exactly — **fails at the trade density these books have** (BTC 1.43M trades/day
+  works, LINK 80k does not, and the candidates run 3,256–8,370). So this limitation is now
+  precisely a *collection* problem with an identified target, and it is the one item of further
+  work that needs neither an event nor a purchase, only a tape.
 - **Options.** The Deribit conclusion rests on a capture of limited duration and on a zero-fee
   upper bound, which is the right shape for a negative result but not for any positive claim
   about the asset class.
 - **Twenty-two contributions are not machine-verified.** `scripts/verify_contributions.py`
-  checks each entry's figures against the experiment JSONs it names; 46 of the 68 entries can
+  checks each entry's figures against the experiment JSONs it names; 53 of the 75 entries can
   be reached that way. The other 22 — C1–C14, C16, C18, C19, C21, C24, C26, C27 and C31 — are
   the project's oldest work and predate the `experiments/NN_*` convention, so their source
   material sits in `analysis/` notebooks rather than in a results file a script can pool. They
