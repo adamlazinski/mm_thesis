@@ -135,7 +135,7 @@ a reader whose instinct is that more rebalancing means tighter hedging.
 
 **Figure 9** separates the two components the chapter insists on separating: funding, which is contractual and positive on all four majors, and the basis, which is the actual risk and which decides the outcome.
 
-## 5. The Tail This Thesis Could Not Measure
+## 5. The Tail, As the Capture Left It
 
 One quantity is missing, and its absence is the chapter's principal limitation rather than a
 detail.
@@ -172,15 +172,86 @@ a result, and it is reported in Chapter 10 §7 as a limit on how the daily-mean-
 framing of this thesis should be read.
 
 But it is a *maker* on a *single venue*, and this chapter's exposure is a carry whose risk is the
-cross-venue **basis**. Measuring a cascade there needs simultaneous funding and price data on
-both venues during the event. The cascade sits in the purchased single-venue history; the carry
-lives in the captured cross-venue window; the two do not overlap. So the honest statement is
-sharper than "unmeasured" — it is **unmeasurable with the data in hand**, and what would measure
-it is a cross-venue capture running through an episode like 10 October 2025. That is a
-data-collection problem rather than an analytical one, and it is the first item of further work
-in Chapter 10 §8.
+cross-venue **basis**. Earlier drafts concluded from this that the quantity was **unmeasurable
+with the data in hand**. That was too strong, and §6 replaces it with a measurement and a
+narrower gap.
 
-## 6. Synthesis
+## 6. Three Years of It, and What the Cascades Actually Did
+
+The constraint that produced the previous section was the capture. It is not binding, because
+the two legs of this book are both published: Hyperliquid serves hourly funding and daily
+closes from 2023, Binance the same, and the basis at a *daily* mark needs no capture at all.
+Daily is also the right frequency — §4's own finding is that this is a hold-and-collect book
+whose round trip amortises to 0.67%/yr monthly and costs 20.4%/yr churned daily — so the mark
+that matters is the daily one. Contribution 74 runs the book over **1,058 days, January 2024 to
+November 2026, containing both cascades**, on actual prices from both venues.
+
+| short HL / long Binance | carry/yr | of which funding | of which basis | vol/yr | Sharpe | max DD | mean bps/day | 95% CI |
+|---|---|---|---|---|---|---|---|---|
+| BTC | **+6.80%** | +6.79% | +0.01% | 1.09% | 6.25 | 0.4% | +1.864 | [+1.44, +2.29] |
+| ETH | +5.47% | +5.46% | +0.01% | 1.09% | 5.02 | 0.6% | +1.500 | [+1.14, +1.88] |
+| SOL | +7.03% | +6.99% | +0.04% | 1.38% | 5.10 | 0.9% | +1.925 | [+1.37, +2.49] |
+| LINK | **+8.57%** | +8.56% | +0.01% | 1.58% | 5.43 | 0.6% | +2.348 | [+1.76, +2.93] |
+
+Three of §4's conclusions have to be revised, and the revisions matter more than the headline.
+
+**The funding leg replicates almost exactly.** BTC's differential over three years is +6.79%/yr
+against the capture's +6.7%. A thirty-six-hour window got the contractual cash flow right.
+
+**The adverse basis drift was a twelve-hour artifact.** §4 reported LINK's carry as approximately
+zero because an adverse basis drift of −8.6%/yr consumed the funding leg. Over 1,058 days LINK's
+basis drift is **+0.01%/yr** and its carry is the *best* of the four at +8.57%. The drift was
+noise in a twelve-hour sample annualised, and the sign of the error was unlucky rather than
+informative.
+
+**The basis volatility was five to six times overstated, and for a reason worth naming.** §4's
+6.6–11.9%/yr came from annualising the standard deviation of *hourly* marks over a day and a
+half. At the daily mark the same quantity is 1.09–1.58%/yr. Neither number is wrong; they measure
+different things, and the one relevant to a monthly-rebalanced book is the daily one. This is
+also why the ratios above are 5.0–6.3 rather than 1.26, and **a Sharpe of six should prompt
+suspicion rather than satisfaction**: it is high because a slowly-accruing contractual cash flow
+is being divided by the volatility of a mark that barely moves. It is not a risk-adjusted return
+for a leveraged book, and the next paragraph says why.
+
+**What the cascades did.** Across twelve coin-cascade-days the result is mixed in sign and modest
+in size — and the loss arrives through the *funding* leg, not the basis:
+
+| | 2025-10-10 | 2026-02-05 | 2026-02-06 |
+|---|---|---|---|
+| BTC | +1.6 bps (+0.3σ) | −0.3 (−0.1σ) | +7.2 (+1.3σ) |
+| ETH | −3.3 (−0.6σ) | +1.0 (+0.2σ) | +10.7 (+1.9σ) |
+| SOL | **−15.5 (−2.2σ)** | −0.3 (−0.0σ) | −7.2 (−1.0σ) |
+| LINK | **+16.4 (+2.0σ)** | −7.8 (−0.9σ) | +11.6 (+1.4σ) |
+
+The worst reading in the table is SOL on 10 October 2025 at −15.5 bps — the tenth-worst day of
+1,058, and about eight days of carry. On the same day and the same event LINK returned **+16.4
+bps, among its best**. The basis at the daily close moved by −6.4 to +12.1 bps on those days,
+which is unremarkable; SOL's loss is almost entirely **funding**, at −31.0 bps, because
+Hyperliquid's rate went sharply negative and a short perp pays when it does. That inverts §4's
+framing: *at the daily mark the risk to this book in a cascade is the funding rate flipping sign,
+not the basis blowing out.*
+
+**Two attempts that failed, recorded because they bound what is knowable.** First, the basis was
+initially reconstructed hourly as `premium_HL − premium_BN`, both being published back to 2024.
+Validated against realised prices on the window where both are observable, the proxy **does not
+work**: correlation with the actual basis change is 0.08–0.29 and the residual standard deviation
+*exceeds* the signal's, because the two premium indices are averaged differently over different
+constituents. The proxy is rejected, and the daily route above replaces it. Second, the intraday
+excursion was bounded from daily highs and lows as `log(HL_high/BN_low)` against
+`log(HL_low/BN_high)`. That bound is **vacuous** — a median width of 625–1,164 bps against a
+basis of about 5 bps — because the two venues' extremes are not simultaneous, so the bound simply
+recovers the sum of their daily ranges.
+
+**So the gap is now narrow and exactly stated.** The daily-marked carry through two cascades is
+measured, and it survives them. What remains unmeasured is the **intraday liquidation tail**: a
+leveraged book can be auto-deleveraged on an excursion that leaves no trace in a daily close, and
+auto-deleveraging is precisely what Hyperliquid did on 10 October 2025. No daily series can see
+it and no bound from daily data constrains it. That requires intraday cross-venue capture through
+an event, and it is the one item on the further-work list that genuinely needs an episode to
+occur. The practitioner consequence is unchanged in direction and sharper in form: size this book
+against a liquidation it has never observed, not against a 1.1%/yr volatility it has.
+
+## 7. Synthesis
 
 **What this chapter establishes, and on how much.** The funding differential is a contractual
 cash flow and is measured as such; that part is not in doubt. Everything downstream of it is

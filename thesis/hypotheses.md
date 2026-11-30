@@ -7,7 +7,7 @@ This is the thesis's organizing skeleton — update the status markers as result
 `⊘` **retracted or superseded by a later contribution**
 
 Cross-references point to numbered entries in [contributions.md](contributions.md)
-(C1–C73) and to experiment folders. The `→` marker on each section head gives the chapter that
+(C1–C74) and to experiment folders. The `→` marker on each section head gives the chapter that
 now carries it.
 
 **Reading the `⊘` entries.** Four entries below — plus the meta-hypothesis itself — were
@@ -351,24 +351,25 @@ rather than below it, which is the register's single most important pattern.
   rarely and expensively — a low adverse-fill rate was a liability. Every headline window in the
   thesis is calm (1.6–2.5x median), so the intervals of Ch3 §8 are conditional on no such day.
   *(C71)*
-- `⧖` **The cascade tail of the *carry* book.** Both carry windows were benign (drawdown <20 bps), so the
-  measured basis volatility is the *calm* volatility and the BTC Sharpe is conditional on no cascade.
-  C71 found a cascade in the data and tested it, but on the wrong instrument: the 2025-10-10 event is in
-  the purchased **single-venue** history, while the carry's risk is the cross-venue **basis**, which
-  exists only in the July–August 2026 capture. The two do not overlap, so this is not merely unmeasured
-  but **unmeasurable with the data in hand** — it needs a cross-venue capture running through an event
-  like 2025-10-10. *(C67, C71)*
-
-- `✓` **Market making on BTC can be profitable — for someone.** Confirmed, and it is a fee-schedule
-  result rather than a counterexample. BTC/USDT quotes **one tick wide** and one tick is 0.0017 bps,
-  so the gross maker half-spread is **0.0008 bps per fill**; the published Binance maker rebates are
-  0.5–1.0 bps, i.e. **591–1,183× the entire spread**. The realized half-spread measured here
-  (−0.457 bps at 1s on BTC) is covered by the top spot tier with **+0.34 bps to spare**. The gate is
-  volume — 1,000 BTC / 30 days on spot, ~$59M — not insight. *(C73, exp 122)*
-- `✗` **A longer holding period escapes the adverse selection.** No, and this is the direction people
-  expect to help. The realized half-spread is monotonically **more negative** as the horizon
-  lengthens, on all four captured books without exception (BTC −0.250 → −0.457 → −0.698 bps from
-  100ms to 10s). The 10s column is the worst one everywhere. *(C73)*
+- `◐` **The cascade tail of the *carry* book.** Measured, and it survives. The earlier entry here
+  said the quantity was unmeasurable with the data in hand; that was wrong, because both legs are
+  published at **daily** resolution back to 2023 and daily is the mark a monthly-rebalanced book
+  bears. Over **1,058 days containing three cascade days**, the book earns +5.47 to +8.57%/yr with
+  max drawdown 0.4–0.9%, and the worst cascade reading is SOL at −15.5 bps (−2.2σ, 10th worst of
+  1,058, ≈ eight days of carry) while LINK on the *same* event returned +16.4 bps. Two of C67's
+  numbers were short-window artifacts: LINK's −8.6%/yr adverse basis drift is **+0.01%/yr** over
+  three years, and the 6.6–11.9%/yr basis volatility is **1.09–1.58%/yr** at the daily mark.
+  **The mechanism inverts** — the cascade loss arrives through the funding rate flipping sign
+  (SOL −31.0 bps of funding), not through the basis, which moved only −6.4 to +12.1 bps.
+  *(C74, exp 121)*
+- `⧖` **The intraday liquidation tail.** What is left of the above, and genuinely unreachable from
+  the data in hand. A leveraged carry book can be auto-deleveraged on an intraday excursion that
+  leaves no trace in a daily close, and auto-deleveraging is what Hyperliquid did on 2025-10-10.
+  Two attempts to reach it failed and both are recorded: the hourly `premium_HL − premium_BN`
+  proxy does not track the realised basis (correlation 0.08–0.29 on changes, residual SD exceeding
+  the signal), and the daily high/low bound is vacuous (median width 625–1,164 bps against a ~5 bps
+  basis, because the venues' extremes are not simultaneous). Needs intraday cross-venue capture
+  through an episode. *(C74)*
 
 ## L. Other asset classes and remaining gaps
 

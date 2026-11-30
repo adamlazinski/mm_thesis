@@ -137,8 +137,10 @@ An experiment's results bear on a claim only if they were generated after the co
 | `118_patient_exit` | capture | `5bd7d55` | 2026-11-25 | yes | yes | yes |
 | `119_ladder` | capture | `5bd7d55` | 2026-11-25 | yes | yes | yes |
 | `120_maker_competition` | capture | `df63909` | 2026-11-25 | yes | yes | yes |
+| `121_carry_cascade` | — | `940d02c` | 2026-11-30 | yes | yes | yes |
+| `122_rebate_ledger` | — | `940d02c` | 2026-11-30 | yes | yes | yes |
 
-**118 experiments.** Counts after / before each correction: taker-on-arrival 82/36; GLFT closed form 78/40; terminal accounting 9/109. By data tier: capture 24, capture + purchased 4, purchased 84, — 6.
+**120 experiments.** Counts after / before each correction: taker-on-arrival 84/36; GLFT closed form 80/40; terminal accounting 11/109. By data tier: capture 24, capture + purchased 4, purchased 84, — 8.
 
 
 ## How to read a 'no'

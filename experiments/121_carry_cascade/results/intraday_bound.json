@@ -1,0 +1,134 @@
+{
+ "BTC": {
+  "n_days": 1430,
+  "median_bound_width_bps": 624.8057149369415,
+  "p95_bound_width_bps": 1574.1332475125357,
+  "max_bound_width_bps": 3856.779650941554,
+  "max_on": "2023-10-23",
+  "cascades": [
+   {
+    "day": 20371,
+    "date": "2025-10-10",
+    "basis_close_bps": 4.089128872962818,
+    "bound_max_bps": 1875.6309920331307,
+    "bound_min_bps": -1945.8118811097424,
+    "bound_width_bps": 3821.4428731428734
+   },
+   {
+    "day": 20489,
+    "date": "2026-02-05",
+    "basis_close_bps": 4.118888022094226,
+    "bound_max_bps": 1638.0679897471096,
+    "bound_min_bps": -1651.3560405300373,
+    "bound_width_bps": 3289.424030277147
+   },
+   {
+    "day": 20490,
+    "date": "2026-02-06",
+    "basis_close_bps": -4.040819419724013,
+    "bound_max_bps": 1812.6190972455627,
+    "bound_min_bps": -1783.4700203854331,
+    "bound_width_bps": 3596.089117630996
+   }
+  ]
+ },
+ "ETH": {
+  "n_days": 1430,
+  "median_bound_width_bps": 831.1511841073121,
+  "p95_bound_width_bps": 2027.5560680864148,
+  "max_bound_width_bps": 6698.311407158995,
+  "max_on": "2025-02-03",
+  "cascades": [
+   {
+    "day": 20371,
+    "date": "2025-10-10",
+    "basis_close_bps": 6.0453085929755765,
+    "bound_max_bps": 2566.920995150247,
+    "bound_min_bps": -3038.4107260279643,
+    "bound_width_bps": 5605.331721178211
+   },
+   {
+    "day": 20489,
+    "date": "2026-02-05",
+    "basis_close_bps": 5.204267616811663,
+    "bound_max_bps": 1805.6092008163039,
+    "bound_min_bps": -1784.267125324135,
+    "bound_width_bps": 3589.876326140439
+   },
+   {
+    "day": 20490,
+    "date": "2026-02-06",
+    "basis_close_bps": -2.6184738326471684,
+    "bound_max_bps": 1863.8199556861468,
+    "bound_min_bps": -1853.139537553029,
+    "bound_width_bps": 3716.9594932391756
+   }
+  ]
+ },
+ "SOL": {
+  "n_days": 1430,
+  "median_bound_width_bps": 1163.9780030385905,
+  "p95_bound_width_bps": 2780.3252052730427,
+  "max_bound_width_bps": 9529.544164219391,
+  "max_on": "2025-10-10",
+  "cascades": [
+   {
+    "day": 20371,
+    "date": "2025-10-10",
+    "basis_close_bps": -6.396929691992179,
+    "bound_max_bps": 4634.437257348001,
+    "bound_min_bps": -4895.10690687139,
+    "bound_width_bps": 9529.544164219391
+   },
+   {
+    "day": 20489,
+    "date": "2026-02-05",
+    "basis_close_bps": -1.788383178636851,
+    "bound_max_bps": 1864.4261864693467,
+    "bound_min_bps": -1852.3371592839028,
+    "bound_width_bps": 3716.7633457532493
+   },
+   {
+    "day": 20490,
+    "date": "2026-02-06",
+    "basis_close_bps": -4.233337019681774,
+    "bound_max_bps": 2875.594612795202,
+    "bound_min_bps": -2844.927502601357,
+    "bound_width_bps": 5720.5221153965595
+   }
+  ]
+ },
+ "LINK": {
+  "n_days": 1430,
+  "median_bound_width_bps": 1114.9734808758953,
+  "p95_bound_width_bps": 2656.8033981670637,
+  "max_bound_width_bps": 21227.01418230714,
+  "max_on": "2025-10-10",
+  "cascades": [
+   {
+    "day": 20371,
+    "date": "2025-10-10",
+    "basis_close_bps": 12.148912431188712,
+    "bound_max_bps": 10270.701497001131,
+    "bound_min_bps": -10956.312685306008,
+    "bound_width_bps": 21227.01418230714
+   },
+   {
+    "day": 20489,
+    "date": "2026-02-05",
+    "basis_close_bps": 8.344607465867243,
+    "bound_max_bps": 1750.8275780060162,
+    "bound_min_bps": -1738.848456244468,
+    "bound_width_bps": 3489.676034250484
+   },
+   {
+    "day": 20490,
+    "date": "2026-02-06",
+    "basis_close_bps": 0.11262466142261246,
+    "bound_max_bps": 2347.0495513018423,
+    "bound_min_bps": -2260.784093555358,
+    "bound_width_bps": 4607.833644857201
+   }
+  ]
+ }
+}

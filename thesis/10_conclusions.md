@@ -466,12 +466,18 @@ manufactures large negative autocorrelation that vanishes per instrument.
   argument against it is structural — the price could not have existed, the queue could not have
   been joined — and no amount of additional data would have found it. A wider interval would have
   made the thesis easier and less interesting.
-- **The cascade tail is unmeasured.** Both carry windows had drawdown under 20 bps. A
-  negative-skew premium's information is concentrated in the rare loss the sample does not
-  contain, so the +8.4%/yr on BTC is *conditional on no cascade*, and the
-  unconditional figures are unknown and lower. The same caveat applies to the thin-book premium,
-  where the frozen tape cannot show a maker being run over during a volume explosion — which is
-  exactly when the July-to-August decay of the bridge control originated.
+- **The cascade tail is measured for the carry book and still open for the maker.** Both
+  *captured* carry windows had drawdown under 20 bps, which is why earlier drafts of this list
+  called the tail unmeasured. Contribution 74 closed that half on public daily data: over 1,058
+  days containing three cascade days the carry earns +5.47 to +8.57%/yr with max drawdown
+  0.4–0.9%, the worst cascade reading is −15.5 bps (SOL, −2.2σ, about eight days of carry) while
+  LINK on the same event gained +16.4 bps, and the loss arrives through the **funding rate
+  flipping sign** rather than the basis. Two of Chapter 9 §4's figures were short-window artifacts
+  and are revised there. What remains is narrower and genuinely unreachable from the data in hand:
+  the **intraday liquidation tail**, invisible to a daily close and unbounded by one. The caveat
+  does still apply in full to the thin-book premium, where the frozen tape cannot show a maker
+  being run over during a volume explosion — which is exactly when the July-to-August decay of
+  the bridge control originated.
 - **Capacity.** Chapter 7's touch holds $1.4k to $8k, and Chapter 8's books trade a few million
   a day. These are real strategies at a scale that will not support a fund, and the small scale
   is causally connected to their existence.
@@ -538,6 +544,15 @@ manufactures large negative autocorrelation that vanishes per instrument.
   vendor data, and run the signal-conditioned inside-spread grid there with real L2 depth. This
   is the one prediction of Chapter 2 that remains untested on the venue class it was made about,
   and the tick screen should precede the data purchase.
+- **Capture a cross-venue book intraday through a cascade.** This is now the one further-work
+  item that genuinely requires an event to occur rather than a decision to be taken. Contribution
+  74 measured the carry book over 1,058 days and three cascade days at the daily mark and it
+  survives them, so the gap has narrowed to the **intraday liquidation tail**: a leveraged book
+  can be auto-deleveraged on an excursion that leaves no trace in a daily close, which is what
+  Hyperliquid did on 10 October 2025. Both cheap routes to it were tried and failed, and the
+  failures bound the problem: the hourly premium-difference proxy does not track the realised
+  basis, and a bound from daily extremes is vacuous. Nothing short of intraday capture on both
+  venues, running when an episode arrives, will reach it.
 - **Model the reaction to our own orders — but note that half of it is now measured rather than
   modelled.** Every simulation here is frozen-tape. The standard remedy is a queue-reactive
   simulator, whose output is a monotone function of assumed reaction parameters. Contribution 72

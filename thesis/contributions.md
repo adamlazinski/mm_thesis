@@ -6,7 +6,7 @@ Binance Spot, May–Jun 2025, Jun–Jul 2025, and April 2026).
 
 > **Verification status (2026-11-19).** `scripts/verify_contributions.py` pools every number
 > in the experiment JSONs each entry names and checks the entry's table cells and bold figures
-> against that pool at 1.2% tolerance. Of the 73 entries, **51 name at least one experiment and
+> against that pool at 1.2% tolerance. Of the 74 entries, **51 name at least one experiment and
 > are machine-checked**: 39 match every claim and 12 carry a small number of unmatched values. The flags are legitimate in every case inspected — derived
 > quantities the pool cannot contain (C60's "edge" column is real minus placebo, e.g.
 > −$0.48 − (−$6.87) = +$6.4) and date fragments parsed as negative numbers. The screen is a
@@ -4480,9 +4480,13 @@ It does **not** settle the quantity Chapter 9 actually needs. That chapter's exp
 simultaneous funding and price data on both venues. The only cross-venue data in this project is
 the July-August 2026 capture, whose worst day is unremarkable. The cascade is in the purchased
 single-venue history; the carry lives in the captured cross-venue window; the two do not overlap.
-So C67's "+8.4%/yr conditional on no cascade" remains conditional, and the honest statement is
-now sharper than "unmeasured": it is **unmeasurable with the data in hand**, and what would
-measure it is a cross-venue capture running through an event like 2025-10-10.
+So C67's "+8.4%/yr conditional on no cascade" remains conditional on this project's own
+captured data. *(Superseded 2026-11-30 by C74: the conclusion drawn here — that the quantity is
+"unmeasurable with the data in hand" — was too strong. Both legs of the carry are published at
+**daily** resolution back to 2023, which is the resolution a monthly-rebalanced book is marked
+at, so the book has now been run over 1,058 days containing this cascade and two more. It
+survives them; the risk arrives through the funding rate rather than the basis; and what is
+genuinely unmeasurable from daily data is the narrower **intraday liquidation tail**.)*
 
 **Contribution.** Converts the thesis's largest acknowledged gap from an assumption into a
 measurement on the half of it that the data can reach, and specifies exactly what data would
@@ -4738,3 +4742,84 @@ Part I. Kyle (1985), Easley-Kiefer-O'Hara-Paperman (1996) on PIN, Easley-Lopez d
 Prado-O'Hara (2012) on VPIN and Hasbrouck (1995) on information shares are now cited, each
 positioned against the result it bears on: C62's wallet-identity estimate against PIN, C63's
 lead-lag matrix against information shares, and C33's breakeven ratio against Kyle's lambda.
+
+---
+
+## C74 — The Carry Book Over 1,058 Days and Two Cascades: It Survives Them, and the Risk Is the Funding Rate, Not the Basis (exp 121)
+
+**Question.** C67 priced the cross-venue funding carry on **36 hours** of BTC and 12 of the
+others, and C71 concluded that the cascade tail was "unmeasurable with the data in hand" because
+the only cascade was in the purchased single-venue history and the only cross-venue data was the
+2026 capture. The second claim is false, and the route to showing it is the first claim's own
+logic: C67 establishes that this is a **hold-and-collect** book — the 5.6bps round trip amortises
+to 0.67%/yr monthly but costs 20.4%/yr churned daily — so the mark that matters is the **daily**
+one, and daily cross-venue data is public and long.
+
+**Method.** Short Hyperliquid perp / long Binance perp, equal notional, delta-neutral, monthly
+rebalance. `basis_t = log(P_HL,t / P_BN,t)` from **actual daily closes on both venues**
+(Hyperliquid `candleSnapshot` 1d reaches 2023-01-01, 1,430 days); funding from Hyperliquid's
+hourly `fundingRate` summed per day (short receives) minus Binance's 8h settlements (long pays).
+`dPnL_t = funding_t − Δbasis_t`, because short-HL/long-BN gains when the basis narrows. 1,058
+days, 2024-01-02 to 2026-11-24, containing **2025-10-10** (13.0x median range, C71) and
+**2026-02-05/06** (5.4–6.3x). Block-bootstrap intervals via `hft_market_maker.inference`.
+
+**Result.**
+
+| short HL / long BN | carry/yr | funding | basis | vol/yr | Sharpe | max DD | mean bps/day | 95% CI |
+|---|---|---|---|---|---|---|---|---|
+| BTC | **+6.80%** | +6.79% | +0.01% | 1.09% | 6.25 | 0.4% | +1.864 | [+1.44, +2.29] |
+| ETH | +5.47% | +5.46% | +0.01% | 1.09% | 5.02 | 0.6% | +1.500 | [+1.14, +1.88] |
+| SOL | +7.03% | +6.99% | +0.04% | 1.38% | 5.10 | 0.9% | +1.925 | [+1.37, +2.49] |
+| LINK | **+8.57%** | +8.56% | +0.01% | 1.58% | 5.43 | 0.6% | +2.348 | [+1.76, +2.93] |
+
+**Three of C67's conclusions are revised.** (1) The funding leg **replicates**: BTC +6.79%/yr
+against the capture's +6.7%. A 36-hour window got the contractual cash flow right. (2) C67's
+**LINK adverse basis drift of −8.6%/yr was a 12-hour artifact** — over 1,058 days it is
+**+0.01%/yr**, and LINK's carry is the *best* of the four rather than ~0. (3) C67's basis
+volatility of 6.6–11.9%/yr came from annualising *hourly* marks over 36 hours; at the daily mark
+it is **1.09–1.58%/yr**. Both are correct for what they measure; the daily one is the one a
+monthly-rebalanced book bears. Hence ratios of 5.0–6.3 rather than 1.26 — and **a Sharpe of six
+is a reason for suspicion, not satisfaction**: it is a steady contractual accrual divided by the
+volatility of a mark that barely moves, not a risk-adjusted return for a leveraged book.
+
+**The cascades, and the mechanism inversion.** Twelve coin-cascade-days, mixed in sign:
+
+| | 2025-10-10 | 2026-02-05 | 2026-02-06 |
+|---|---|---|---|
+| BTC | +1.6 bps (+0.3σ) | −0.3 (−0.1σ) | +7.2 (+1.3σ) |
+| ETH | −3.3 (−0.6σ) | +1.0 (+0.2σ) | +10.7 (+1.9σ) |
+| SOL | **−15.5 (−2.2σ)** | −0.3 (−0.0σ) | −7.2 (−1.0σ) |
+| LINK | **+16.4 (+2.0σ)** | −7.8 (−0.9σ) | +11.6 (+1.4σ) |
+
+Worst reading: SOL at −15.5 bps, the **10th-worst of 1,058 days**, about eight days of carry. On
+the same event LINK returned **+16.4 bps**, among its best. The daily-close basis moved only −6.4
+to +12.1 bps on those days. SOL's loss is almost entirely **funding, at −31.0 bps**: Hyperliquid's
+rate went sharply negative and a short perp pays when it does. **That inverts C67's framing —
+at the daily mark the cascade risk is the funding rate flipping sign, not the basis blowing out.**
+
+**Two failures, recorded because they bound what is knowable.** (a) The basis was first
+reconstructed *hourly* as `premium_HL − premium_BN`, both published back to 2024. Validated
+against realised prices where both are observable (`validate_basis.py`, 2,497 hours per coin),
+the proxy **fails**: correlation with the actual basis change is **0.08–0.29** and the residual
+SD **exceeds** the signal's, because the two premium indices average differently over different
+constituents. Rejected. (b) The intraday excursion was bounded from daily extremes as
+`log(HL_high/BN_low)` vs `log(HL_low/BN_high)`. **Vacuous** — median width 625–1,164 bps against
+a ~5 bps basis — because the venues' extremes are not simultaneous, so it recovers the sum of
+their daily ranges.
+
+**Contribution.** Replaces the thesis's largest acknowledged gap with a measurement on three
+years and two cascades, revises three quantities of C67 and inverts its risk mechanism, and
+narrows what remains to one precisely-stated thing: the **intraday liquidation tail**. A
+leveraged book can be auto-deleveraged on an excursion leaving no trace in a daily close, and
+auto-deleveraging is what Hyperliquid did on 2025-10-10. No daily series can see it and no bound
+from daily data constrains it. The practitioner consequence is sharper, not weaker: size against
+a liquidation never observed, not against a 1.1%/yr volatility that has been. Written into
+Chapter 9 §6; C71's "unmeasurable with the data in hand" is superseded and marked.
+
+Reproduce:
+```
+python experiments/121_carry_cascade/fetch.py
+python experiments/121_carry_cascade/validate_basis.py    # the rejected proxy
+python experiments/121_carry_cascade/carry_cascade.py
+python experiments/121_carry_cascade/intraday_bound.py    # the vacuous bound
+```

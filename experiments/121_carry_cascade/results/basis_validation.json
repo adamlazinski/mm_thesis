@@ -1,0 +1,46 @@
+{
+ "BTC": {
+  "n_hours": 2497,
+  "level_mean_actual_bps": 1.5472754508649689,
+  "level_mean_proxy_bps": 1.6513855506607928,
+  "level_corr": null,
+  "dbasis_corr": 0.08194820377966129,
+  "dbasis_sd_actual_bps": 1.5345527946272615,
+  "dbasis_sd_proxy_bps": 1.860031346616047,
+  "dbasis_resid_sd_bps": 2.312305494979745,
+  "resid_share_of_actual": 1.5068269420742852
+ },
+ "ETH": {
+  "n_hours": 2497,
+  "level_mean_actual_bps": 1.9667307582344031,
+  "level_mean_proxy_bps": 2.042208224669604,
+  "level_corr": null,
+  "dbasis_corr": 0.11222420021084525,
+  "dbasis_sd_actual_bps": 2.0022886508896933,
+  "dbasis_sd_proxy_bps": 2.0619488271568667,
+  "dbasis_resid_sd_bps": 2.70816014760868,
+  "resid_share_of_actual": 1.352532336636549
+ },
+ "SOL": {
+  "n_hours": 2497,
+  "level_mean_actual_bps": 1.442675934593063,
+  "level_mean_proxy_bps": 1.3169872294753704,
+  "level_corr": null,
+  "dbasis_corr": 0.12127288897325322,
+  "dbasis_sd_actual_bps": 2.553030939657953,
+  "dbasis_sd_proxy_bps": 1.9623895250394545,
+  "dbasis_resid_sd_bps": 3.0255206647724417,
+  "resid_share_of_actual": 1.1850701132426509
+ },
+ "LINK": {
+  "n_hours": 2497,
+  "level_mean_actual_bps": 2.847039992653497,
+  "level_mean_proxy_bps": 2.3568533135762917,
+  "level_corr": null,
+  "dbasis_corr": 0.28536684846491006,
+  "dbasis_sd_actual_bps": 4.813066255077749,
+  "dbasis_sd_proxy_bps": 2.989008640468558,
+  "dbasis_resid_sd_bps": 4.887641064098496,
+  "resid_share_of_actual": 1.015494241107126
+ }
+}
