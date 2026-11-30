@@ -373,6 +373,25 @@ above 1,000 BTC on spot or 3,000 BTC on futures — roughly $59M and $177M at th
 prevailing when this was measured — which is four to five orders of magnitude beyond the order
 sizes every experiment here uses.
 
+Two refinements make the picture less comfortable for the subsidy than the table above
+suggests. First, each programme applies to a different book, and netted against the right one
+**only the two top tiers clear the deficit with a margin worth the name**: the altcoin
+programme's tier 1 and the standard futures LP rate are breakeven-to-negative past a second,
+and the futures rate of 0.5 bps against BTC perp's 10-second adverse selection of 0.501 bps
+nets **−0.001 bps**. One book at one horizon is a coincidence, not a law, and is reported as
+one — but the direction is Glosten-Milgrom applied to the fee schedule: an exchange that set
+the inducement near the level leaving the marginal provider indifferent would produce exactly
+this, and would keep the surplus.
+
+Second, converting the margin to money shows that the subsidy buys a sign, not a cushion. At
+the top spot tier's +0.343 bps per fill, the business yields **$34.28/day per $1M of maker
+notional traded**. At the programme's own qualification floor — 1,000 BTC over 30 days, about
+$1.97M/day — that is **$68/day, or $24,649/yr**: one salary. Reaching $10,000/day requires
+$292M/day of maker notional, which is **24% of the entire BTC/USDT book**. The same arithmetic
+without the rebate runs −$45.72/day per $1M. So the required turnover, not the rebate, is the
+barrier — Baron et al.'s (2019) concentration result arriving from the cost side, and
+Chapter 8 §6's insulated top maker arriving from the revenue side.
+
 Three things follow, and they sharpen the chapter rather than qualify it. First, **the zero
 measured four ways is a statement about the spread, not about the industry**: it says the
 quoting decision earns nothing, which is exactly why the revenue has to come from somewhere

@@ -4617,6 +4617,48 @@ books without exception -- BTC -0.250 -> -0.457 -> -0.698 from 100ms to 10s. "Ho
 not an untested escape; it is tested, and it is the wrong direction. The 10s column is the worst
 one everywhere.
 
+**Result 5: priced against its own book, and converted to money, the margin is razor-thin.**
+Each programme belongs to a different book, so the spot tiers are netted against BTC spot and
+the futures tier against BTC perp (`yield_table.py`):
+
+| programme | book | rebate | net @100ms | net @1s | net @10s |
+|---|---|---|---|---|---|
+| Spot Maker Program, top tier | BTC | +0.80 | +0.550 | **+0.343** | +0.102 |
+| Altcoin LiquidityBoost tier 2 | BTC | +1.00 | +0.750 | **+0.543** | +0.302 |
+| Altcoin LiquidityBoost tier 1 | BTC | +0.50 | +0.250 | +0.043 | −0.198 |
+| USDT-M Futures LP | BTC_PERP | +0.50 | +0.282 | +0.120 | **−0.001** |
+| USDT-M Futures LP (promo) | BTC_PERP | +0.60 | +0.382 | +0.220 | +0.099 |
+
+Only the two top tiers clear the deficit with a margin worth the name. **Tier 1 of the altcoin
+programme and the standard futures LP rate are breakeven-to-negative past a second** — the
+competitive zero reappearing *inside* the subsidy. The futures row is the one worth staring at:
+0.5 bps against BTC perp's 10-second adverse selection of 0.501 bps nets **−0.001 bps**. On a
+single book at a single horizon that is a coincidence and is reported as one, but the direction
+is the Glosten-Milgrom logic applied to the fee schedule — an exchange setting the inducement
+near the level that leaves the marginal provider indifferent, and keeping the surplus.
+
+In money, via `$/day = net_bps × 1e-4 × maker_notional/day`:
+
+| | top tier @1s, +0.343 bps |
+|---|---|
+| per $1M of maker notional/day | **$34.28/day** |
+| at the programme's own gate, 1,000 BTC/30d = $1.97M/day | $68/day = **$24,649/yr** |
+| at 5% of the live BTC/USDT book ($61M/day) | $2,094/day = $0.76M/yr |
+| at 25% of the book ($305M/day) | $10,472/day = $3.82M/yr |
+| turnover needed for $10,000/day | **$292M/day = 23.9% of the whole book** |
+
+Without the rebate the same arithmetic runs **−$45.72/day per $1M** at one second. So the
+subsidy flips the sign and leaves three and a half cents per $1,000 traded. **The required
+turnover is the barrier, not the rebate**: this is Baron et al.'s (2019) concentration result
+arriving from the cost side, and C72's insulated top maker arriving from the revenue side, and
+it is why the qualification floor pays roughly one salary.
+
+**Caveat, and it runs in the firm's favour.** The deficit used here is exp 93's *book-average*
+markout — the representative maker. C72 showed the top maker is insulated from competition, so
+a genuine top-tier participant plausibly realises better than −0.457 bps and the margins above
+are a conservative floor for them. What that cannot do is change the scale conclusion, because
+the rebate itself caps the per-fill revenue at 1 bps.
+
 **Contribution.** Converts the project's standing qualitative claim into a measured identity,
 and reframes the headline so it cannot be misread: the competitive zero is a statement about
 **the spread**, not about the industry. It says the quoting decision earns nothing, which is

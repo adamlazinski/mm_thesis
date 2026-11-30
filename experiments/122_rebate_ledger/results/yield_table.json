@@ -1,0 +1,64 @@
+{
+ "btc_px": 59103.79,
+ "btc_book_vol_usd": 1221988622.8737378,
+ "programmes": [
+  {
+   "name": "Spot Maker Program, top tier",
+   "rebate_bps": 0.8,
+   "book": "BTC",
+   "gate": "30d volume > 1,000 BTC spot"
+  },
+  {
+   "name": "Altcoin LiquidityBoost tier 2",
+   "rebate_bps": 1.0,
+   "book": "BTC",
+   "gate": "1% maker volume share + $20M 30d"
+  },
+  {
+   "name": "Altcoin LiquidityBoost tier 1",
+   "rebate_bps": 0.5,
+   "book": "BTC",
+   "gate": "0.5% maker volume share + $20M 30d"
+  },
+  {
+   "name": "USDT-M Futures LP",
+   "rebate_bps": 0.5,
+   "book": "BTC_PERP",
+   "gate": "30d volume > 3,000 BTC futures"
+  },
+  {
+   "name": "USDT-M Futures LP (promo)",
+   "rebate_bps": 0.6,
+   "book": "BTC_PERP",
+   "gate": "as above, promotional rate"
+  }
+ ],
+ "deficit_bps": {
+  "BTC": {
+   "0.1": 0.2502063039026208,
+   "1.0": 0.45721627964574724,
+   "10.0": 0.6976767090343964
+  },
+  "BTC_PERP": {
+   "0.1": 0.21764514735695523,
+   "1.0": 0.3798642897712714,
+   "10.0": 0.5010001992850444
+  },
+  "LINK": {
+   "0.1": 0.3563632291199901,
+   "1.0": 1.0405584637366838,
+   "10.0": 1.3680862697253262
+  },
+  "LINK_PERP": {
+   "0.1": 0.18570682489940582,
+   "1.0": 0.614127364103704,
+   "10.0": 0.7733423130596845
+  }
+ },
+ "net_bps_top_tier": {
+  "0.1": 0.5497936960973793,
+  "1.0": 0.3427837203542528,
+  "10.0": 0.10232329096560366
+ },
+ "floor_notional_per_day_usd": 1970126.3333333335
+}
